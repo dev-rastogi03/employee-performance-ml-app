@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Performance Prediction</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background-color: #f8f9fa;">
+
+  <div class="container mt-5">
+    <div class="card shadow-lg">
+      <div class="card-header bg-primary text-white text-center">
+        <h3>Employee Performance Predictor</h3>
+      </div>
+      <div class="card-body">
+        <form action="/predict" method="post">
+          <div class="row g-3">
+
+            <!-- Quarter -->
+            <div class="col-md-6">
+              <label for="quarter" class="form-label">Quarter</label>
+              <select class="form-select" name="quarter" required>
+                <option value="">Select</option>
+                <option value="1">Q1</option>
+                <option value="2">Q2</option>
+                <option value="3">Q3</option>
+                <option value="4">Q4</option>
+              </select>
+            </div>
+
+            <!-- Department -->
+            <div class="col-md-6">
+              <label for="department" class="form-label">Department (encoded)</label>
+              <select class="form-select" name="department" required>
+                <option value="">Select</option>
+                <option value="0">Finishing</option>
+                <option value="1">Sweing</option>
+                <option value="2">Others</option>
+              </select>
+            </div>
+
+            <!-- Day -->
+            <div class="col-md-6">
+              <label for="day" class="form-label">Day (1=Monday, 7=Sunday)</label>
+              <select class="form-select" name="day" required>
+                <option value="">Select</option>
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+                <option value="6">Saturday</option>
+                <option value="7">Sunday</option>
+              </select>
+            </div>
+
+            <!-- Team -->
+            <div class="col-md-6">
+              <label for="team" class="form-label">Team</label>
+              <input type="number" class="form-control" name="team" required>
+            </div>
+
+            <!-- Targeted Productivity -->
+            <div class="col-md-6">
+              <label for="targeted_productivity" class="form-label">Targeted Productivity</label>
+              <input type="number" step="0.01" class="form-control" name="targeted_productivity" required>
+            </div>
+
+            <!-- SMV -->
+            <div class="col-md-6">
+              <label for="smv" class="form-label">SMV</label>
+              <input type="number" step="0.01" class="form-control" name="smv" required>
+            </div>
+
+            <!-- WIP -->
+            <div class="col-md-6">
+              <label for="wip" class="form-label">WIP</label>
+              <input type="number" step="0.01" class="form-control" name="wip" required>
+            </div>
+
+            <!-- Over Time -->
+            <div class="col-md-6">
+              <label for="over_time" class="form-label">Over Time (in minutes)</label>
+              <input type="number" class="form-control" name="over_time" required>
+            </div>
+
+            <!-- Incentive -->
+            <div class="col-md-6">
+              <label for="incentive" class="form-label">Incentive (₹)</label>
+              <input type="number" class="form-control" name="incentive" required>
+            </div>
+
+            <!-- Idle Time -->
+            <div class="col-md-6">
+              <label for="idle_time" class="form-label">Idle Time (minutes)</label>
+              <input type="number" step="0.1" class="form-control" name="idle_time" required>
+            </div>
+
+            <!-- Idle Men -->
+            <div class="col-md-6">
+              <label for="idle_men" class="form-label">Idle Men</label>
+              <input type="number" class="form-control" name="idle_men" required>
+            </div>
+
+            <!-- Style Changes -->
+            <div class="col-md-6">
+              <label for="no_of_style_change" class="form-label">No. of Style Changes</label>
+              <input type="number" class="form-control" name="no_of_style_change" required>
+            </div>
+
+            <!-- Workers -->
+            <div class="col-md-6">
+              <label for="no_of_workers" class="form-label">No. of Workers</label>
+              <input type="number" step="0.01" class="form-control" name="no_of_workers" required>
+            </div>
+
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary px-5">Predict</button>
+          </div>
+        </form>
+
+        {% if prediction_text %}
+        <div class="alert alert-info mt-4 text-center" role="alert">
+          {{ prediction_text }}
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
